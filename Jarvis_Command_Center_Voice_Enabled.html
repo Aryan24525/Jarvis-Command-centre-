@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jarvis command center</title>
+<meta name="claude:search" content="Animated sci-fi heads-up display dashboard called Jarvis command center. Shows a spinning globe AI core, agents, live feed, timeline, system gauges, memory map and a talk bar. Switch between blue and green themes.">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Exo+2:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#050f1c;--pn:#0a2036;--ln:#134c6b;--a1:#22d3ee;--a2:#7cc8ff;--tx:#d9f6ff;--mt:#7fa9bd;--wn:#f5b73d;--ok:#3ddc97;--pp:#a78bfa}
+:root[data-t=green]{--bg:#04140e;--pn:#0a2219;--ln:#14604a;--a1:#34f5a0;--a2:#9cff6b;--tx:#dcffee;--mt:#7fb59c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 "Exo 2",system-ui,sans-serif}
+button{font:inherit;color:inherit;background:transparent;border:1px solid var(--ln);border-radius:8px;padding:7px 10px;cursor:pointer;text-align:left}
+button:hover{border-color:var(--a1)}
+.app{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:100vh}
+nav{background:var(--pn);border-right:1px solid var(--ln);padding:12px;display:flex;flex-direction:column;gap:10px}
+.brand{display:flex;flex-direction:column;gap:2px;padding-bottom:6px}
+.brand b{font:700 18px Orbitron,sans-serif;letter-spacing:4px;color:var(--a1)}
+.brand small,small{color:var(--mt);font-size:11px}
+#nv button{display:flex;gap:8px;width:100%;border-color:transparent;margin-bottom:2px}
+#nv button.on{border-color:var(--a1);background:var(--bg)}
+main{padding:12px;display:grid;gap:10px;grid-template-columns:repeat(12,minmax(0,1fr));align-content:start}
+.c{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:10px;min-width:0}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s6{grid-column:span 6}.s12{grid-column:span 12}
+h3{margin:0 0 8px;font:500 11px/1 Orbitron,sans-serif;letter-spacing:1.5px;color:var(--a2)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chip{border:1px solid var(--ln);border-radius:8px;padding:6px 10px;font-size:12px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin:0 4px;animation:tw 1s infinite alternate}
+.clk{text-align:center}.clk b{display:block;font:500 20px Orbitron,sans-serif;color:var(--a1)}
+.row{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--ln);border-radius:8px;margin-bottom:6px;background:var(--bg)}
+.row b{font-weight:500;font-size:13px}.row small{display:block}
+.row .x{margin-left:auto;font-size:11px;color:var(--a1)}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ag{border:1px solid var(--ln);border-radius:8px;padding:8px;background:var(--bg)}
+.ag b{font-weight:500;font-size:12px}
+.w{display:flex;gap:2px;height:22px;align-items:center;margin-top:6px}
+.w i{display:block;width:3px;height:100%;background:var(--a1);border-radius:2px;transform:scaleY(.2);animation:wv 1s ease-in-out infinite alternate}
+.off i{animation:none;background:var(--mt)}
+.lis .w i{animation-duration:.3s!important}
+.hero{position:relative;padding:0}
+.hs{width:100%;display:block}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
+.ov b{font:700 clamp(22px,4vw,38px) Orbitron,sans-serif;letter-spacing:.3em;color:var(--a1);text-shadow:0 0 14px var(--a1);padding-left:.3em}
+.ov span{font:500 11px Orbitron,sans-serif;letter-spacing:.4em;color:var(--a2);margin-top:4px}
+.tl{height:3px;background:var(--ln);border-radius:2px;margin-top:4px;overflow:hidden}
+.tl i{display:block;height:100%;width:0;background:var(--a1);transition:width 2s}
+.gs{display:flex;justify-content:space-around}
+.mic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;padding:0;position:relative;border-color:var(--a1)}
+.mic::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--a1);animation:pr 2s infinite}
+.talk{display:flex;align-items:center;gap:12px;border-color:var(--a1);cursor:pointer}
+.talk .w{flex:1;margin:0;height:34px}
+.f li{list-style:none;display:flex;gap:6px;justify-content:space-between;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--ln);font-size:12px;animation:in .5s}
+.f{margin:0;padding:0}
+.tg{font-size:10px;color:var(--a1);border:1px solid var(--ln);border-radius:4px;padding:1px 5px;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--pn);border:1px solid var(--a1);border-radius:8px;padding:8px 14px;opacity:0;transition:opacity .3s;pointer-events:none}
+@keyframes wv{to{transform:scaleY(1)}}
+@keyframes tw{from{opacity:.15}to{opacity:1}}
+@keyframes pr{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+@keyframes ds{to{stroke-dashoffset:-60}}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+@media(max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}nav{border-right:0;border-bottom:1px solid var(--ln)}#nv{display:flex;overflow-x:auto;gap:4px}#nv button{width:auto;white-space:nowrap}.s3,.s4,.s6{grid-column:span 12}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style></head><body>
+<div class="app">
+<nav>
+<div class="brand"><b>JARVIS</b><small>Command center</small></div>
+<div id="nv"></div>
+<div class="c" style="margin-top:auto"><h3>Voice status</h3><div class="w" id="sw"></div><small id="sl">Idle</small><div style="margin-top:8px"><button class="mic" id="mic" aria-label="Tap to speak"></button></div></div>
+</nav>
+<main>
+<header class="s12 hd">
+<span class="chip">System status <i class="dot"></i>Optimal</span>
+<div class="clk"><small id="dt"></small><b id="ck">--:--:--</b></div>
+<button id="thb">Switch to green</button>
+</header>
+<section class="c s3"><h3>AI core overview</h3><div id="ov"></div></section>
+<section class="c s6 hero">
+<svg class="hs" viewBox="0 0 400 260" role="img"><title>Jarvis AI core globe</title>
+<g fill="none" stroke="var(--ln)" stroke-width="1" stroke-dasharray="3 7" style="animation:ds 4s linear infinite"><ellipse cx="200" cy="222" rx="120" ry="16"/><ellipse cx="200" cy="224" rx="165" ry="22"/></g>
+<g fill="none" stroke="var(--a1)" stroke-width="1">
+<circle cx="200" cy="130" r="80"/>
+<g opacity=".45"><ellipse cx="200" cy="80" rx="62" ry="9"/><ellipse cx="200" cy="105" rx="76" ry="11"/><ellipse cx="200" cy="130" rx="80" ry="12"/><ellipse cx="200" cy="155" rx="76" ry="11"/><ellipse cx="200" cy="180" rx="62" ry="9"/></g>
+<g opacity=".6"><ellipse cx="200" cy="130" rx="40" ry="80"><animate attributeName="rx" values="80;1;80" dur="10s" begin="0s" repeatCount="indefinite"/></ellipse>
+<ellipse cx="200" cy="130" rx="40" ry="80"><animate attributeName="rx" values="80;1;80" dur="10s" begin="-2.5s" repeatCount="indefinite"/></ellipse>
+<ellipse cx="200" cy="130" rx="40" ry="80"><animate attributeName="rx" values="80;1;80" dur="10s" begin="-5s" repeatCount="indefinite"/></ellipse>
+<ellipse cx="200" cy="130" rx="40" ry="80"><animate attributeName="rx" values="80;1;80" dur="10s" begin="-7.5s" repeatCount="indefinite"/></ellipse></g>
+</g>
+<g transform="rotate(-18 200 130)"><ellipse cx="200" cy="130" rx="170" ry="38" fill="none" stroke="var(--a2)" stroke-opacity=".6"/>
+<circle r="4" fill="var(--a1)"><animateMotion dur="9s" repeatCount="indefinite" path="M30,130 a170,38 0 1,0 340,0 a170,38 0 1,0 -340,0"/></circle></g>
+<g transform="rotate(16 200 130)"><ellipse cx="200" cy="130" rx="150" ry="30" fill="none" stroke="var(--a2)" stroke-opacity=".5"/>
+<circle r="3" fill="var(--a2)"><animateMotion dur="13s" repeatCount="indefinite" path="M50,130 a150,30 0 1,0 300,0 a150,30 0 1,0 -300,0"/></circle></g>
+<g id="pt" fill="var(--a2)"></g>
+</svg>
+<div class="ov"><b>JARVIS</b><span>AI core v3.0.0</span></div>
+</section>
+<section class="c s3"><h3>Live intelligence feed</h3><ul class="f" id="fd"></ul></section>
+<section class="c s6"><h3>Active agents</h3><div class="g" id="ag"></div></section>
+<section class="c s3"><h3>Mission timeline</h3><div id="tl"></div></section>
+<section class="c s3"><h3>Quick commands</h3><div id="qc" style="display:grid;gap:6px"></div></section>
+<section class="c s4"><h3>System monitor</h3><div class="gs" id="gs"></div></section>
+<section class="c s4"><h3>Memory insights</h3><div style="display:flex;gap:10px;align-items:center"><svg viewBox="0 0 160 100" style="flex:1;min-width:0" id="mm"></svg><div><small>Memories</small><div style="font:500 16px Orbitron,sans-serif">3,380</div><small>Session turns</small><div style="font:500 16px Orbitron,sans-serif">22</div><small>Tool calls</small><div id="tc" style="font:500 16px Orbitron,sans-serif">14</div></div></div></section>
+<section class="c s4"><h3>LLM status</h3><div class="g" id="ll"></div></section>
+<div class="c s12 talk" id="tk"><span id="mk"></span><div class="w" id="tw"></div><div style="text-align:right"><b style="font:500 14px Orbitron,sans-serif;color:var(--a1)">Talk to Jarvis</b><br><small id="ts">Tap to speak</small></div><button id="br">Executive briefing</button></div>
+<section class="c s12"><h3>JARVIS CONVERSATION</h3><div id="conversation" aria-live="polite" style="min-height:44px;max-height:180px;overflow:auto;font-size:13px"><small>Tap the microphone and say “Hello Jarvis”.</small></div><div style="display:flex;gap:8px;margin-top:10px"><input id="typedCommand" type="text" placeholder="Type a command…" style="flex:1;min-width:0;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:10px"><button id="sendCommand">Send</button></div></section>
+</main></div>
+<div id="toast"></div>
+<script>
+var $=function(s){return document.querySelector(s)};
+var MIC='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--a1)" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+$('#mic').innerHTML=MIC;$('#mk').innerHTML=MIC;
+function wv(n){var s='';for(var i=0;i<n;i++)s+='<i style="animation-delay:-'+(Math.random()).toFixed(2)+'s;animation-duration:'+(.5+Math.random()*.9).toFixed(2)+'s"></i>';return s}
+$('#sw').innerHTML=wv(24);$('#tw').innerHTML=wv(44);
+var N=[['◈','Command center'],['◉','AI core'],['◎','Agents'],['▣','Tasks'],['▤','Calendar'],['◍','Memory'],['◌','Conversations'],['▥','Knowledge base'],['✦','Tools and skills'],['◇','Workflows']];
+$('#nv').innerHTML=N.map(function(n,i){return '<button class="'+(i?'':'on')+'"><span style="color:var(--a1)">'+n[0]+'</span>'+n[1]+'</button>'}).join('');
+$('#nv').onclick=function(e){var b=e.target.closest('button');if(!b)return;document.querySelectorAll('#nv button').forEach(function(x){x.className=''});b.className='on'};
+var OV=[['◉','AI core','Active','var(--a1)'],['◍','Memory','3,380 stored','var(--a2)'],['◎','Voice','Online','var(--ok)'],['✦','Agents','2 running','var(--pp)'],['▣','LLMs','4 connected','var(--wn)'],['◈','System','Optimal','var(--ok)']];
+$('#ov').innerHTML=OV.map(function(o){return '<div class="row"><span style="color:'+o[3]+'">'+o[0]+'</span><div><b>'+o[1]+'</b><small style="color:'+o[3]+'">'+o[2]+'</small></div></div>'}).join('');
+var AG=[['Coding agent',1],['Research agent',1],['Memory agent',1],['Browser agent',0],['Task agent',0],['System agent',0]];
+$('#ag').innerHTML=AG.map(function(a){return '<div class="ag"><b>'+a[0]+'</b><br><small>'+(a[1]?'Active':'Standby')+'</small><div class="w '+(a[1]?'':'off')+'">'+wv(12)+'</div></div>'}).join('');
+var TL=[['9:30','Daily standup','Done',100],['12:00','Finalize HUD panel spacing','In 42 min',72],['2:00','Deep-work block','In 2h 42m',36],['4:30','Design review','In 5h 12m',12]];
+$('#tl').innerHTML=TL.map(function(t){return '<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:12px"><span><small>'+t[0]+'</small> '+t[1]+'</span><small>'+t[2]+'</small></div><div class="tl"><i data-w="'+t[3]+'"></i></div></div>'}).join('');
+setTimeout(function(){document.querySelectorAll('.tl i').forEach(function(i){i.style.width=i.dataset.w+'%'})},200);
+var QC=['Start new task','Open calendar','Start voice chat','Run workflow'];
+$('#qc').innerHTML=QC.map(function(q){return '<button>'+q+'</button>'}).join('');
+$('#qc').onclick=function(e){var b=e.target.closest('button');if(b){toast(b.textContent+' started');feed(b.textContent+' started','LIVE')}};
+var LL=[['Claude',1],['OpenAI',0],['Gemini',0],['Groq',1],['OpenRouter',0],['Ollama',1]];
+$('#ll').innerHTML=LL.map(function(l){return '<div class="ag"><b>'+l[0]+'</b><br><small style="color:'+(l[1]?'var(--ok)':'var(--mt)')+'">'+(l[1]?'Connected':'Not linked')+'</small></div>'}).join('');
+var G=[['CPU','var(--a1)',15],['RAM','var(--a2)',54],['Disk','var(--a1)',40]],gv=[15,54,40];
+$('#gs').innerHTML=G.map(function(g,i){return '<div style="text-align:center"><svg viewBox="0 0 80 80" width="78"><circle cx="40" cy="40" r="30" fill="none" stroke="var(--ln)" stroke-width="6"/><circle id="g'+i+'" cx="40" cy="40" r="30" fill="none" stroke="'+g[1]+'" stroke-width="6" stroke-linecap="round" stroke-dasharray="30 189" transform="rotate(-90 40 40)"/><text id="t'+i+'" x="40" y="45" text-anchor="middle" font-size="14" fill="var(--tx)">'+g[2]+'%</text></svg><br><small>'+g[0]+'</small></div>'}).join('');
+function gauges(){for(var i=0;i<3;i++){gv[i]=Math.max(8,Math.min(92,gv[i]+Math.random()*8-4));var p=Math.round(gv[i]);$('#g'+i).setAttribute('stroke-dasharray',(189*p/100).toFixed(1)+' 189');$('#t'+i).textContent=p+'%'}}
+gauges();setInterval(gauges,1500);
+var P=[[10,70],[35,50],[60,62],[85,30],[110,45],[140,20],[70,88]],m='';
+for(var i=1;i<P.length;i++)m+='<line x1="'+P[i-1][0]+'" y1="'+P[i-1][1]+'" x2="'+P[i][0]+'" y2="'+P[i][1]+'" stroke="var(--ln)"/>';
+P.forEach(function(p,i){m+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="var(--a1)" style="animation:tw '+(1+i*.4)+'s infinite alternate"/>'});
+$('#mm').innerHTML=m;
+var pt='';for(var i=0;i<26;i++)pt+='<circle cx="'+Math.round(Math.random()*400)+'" cy="'+Math.round(Math.random()*260)+'" r="1.2" style="animation:tw '+(1+Math.random()*3).toFixed(1)+'s infinite alternate"/>';
+$('#pt').innerHTML=pt;
+var POOL=[['Design review with the product team','INFO'],['2 tasks are overdue','WARN'],['3 pull requests await your review','TIP'],['Your deep-work block is 2 to 4 PM','TIP'],['CPU usage is nominal','LIVE'],['Calendar synced','INFO'],['New memory linked to project notes','LIVE']],pi=0;
+function feed(t,g){var li=document.createElement('li');li.innerHTML='<span>'+t+'</span><span class="tg">'+g+'</span>';var f=$('#fd');f.insertBefore(li,f.firstChild);while(f.children.length>6)f.removeChild(f.lastChild)}
+for(var i=4;i>=0;i--){feed(POOL[i][0],POOL[i][1])}
+setInterval(function(){var p=POOL[pi++%POOL.length];feed(p[0],p[1])},4500);
+var tcn=14;setInterval(function(){$('#tc').textContent=++tcn},6000);
+function tick(){var d=new Date();$('#ck').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});$('#dt').textContent=d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+tick();setInterval(tick,1000);
+var tm;function toast(s){var t=$('#toast');t.textContent=s;t.style.opacity=1;clearTimeout(tm);tm=setTimeout(function(){t.style.opacity=0},2200)}
+// JARVIS VOICE + COMMAND ENGINE (English)
+var SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+var recognition=null, listening=false;
+function say(text){
+  addMessage('JARVIS',text);
+  if('speechSynthesis' in window){speechSynthesis.cancel();var utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-US';utterance.rate=1;utterance.pitch=1;speechSynthesis.speak(utterance)}
+}
+function addMessage(who,text){var box=$('#conversation');var line=document.createElement('p');line.style.margin='7px 0';var label=document.createElement('b');label.style.color='var(--a1)';label.textContent=who+': ';line.appendChild(label);line.appendChild(document.createTextNode(text));box.appendChild(line);box.scrollTop=box.scrollHeight}
+function setListening(value){listening=value;document.body.classList.toggle('lis',value);$('#sl').textContent=value?'Listening…':'Idle';$('#ts').textContent=value?'Listening… speak now':'Tap microphone to speak'}
+function handleCommand(raw){
+  var command=(raw||'').trim().toLowerCase();if(!command)return;
+  addMessage('YOU',raw);
+  if(command.includes('stop talking')||command.includes('be quiet')){if('speechSynthesis'in window)speechSynthesis.cancel();say('Okay. I will be quiet.');return}
+  if(command.includes('hello')||command.includes('hey jarvis')||command==='hi'){say('Hello. I am Jarvis. Voice control is online. What can I do for you?');return}
+  if(command.includes('what time')){say('The time is '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}));return}
+  if(command.includes('what date')||command.includes("today's date")||command.includes('what day')){say('Today is '+new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'}));return}
+  if(command.includes('open youtube')){say('Opening YouTube.');window.open('https://www.youtube.com','_blank');return}
+  if(command.includes('open google')){say('Opening Google.');window.open('https://www.google.com','_blank');return}
+  if(command.includes('switch to green')){setT('green');say('Green theme activated.');return}
+  if(command.includes('switch to blue')){setT('blue');say('Blue theme activated.');return}
+  if(command.includes('what can you do')){say('I can tell you the time and date, switch dashboard themes, open Google or YouTube, and respond to basic voice commands. My online AI brain still needs to be connected.');return}
+  say('I heard you say: '+raw+'. My voice recognition is working, but the AI brain is not connected yet. The next step is to connect a secure AI server.');
+}
+function listen(){
+  if(!SpeechRecognition){say('Speech recognition is not available in this browser. Please use an up-to-date Chrome browser over a secure HTTPS website.');return}
+  if(listening){try{recognition.stop()}catch(e){};setListening(false);return}
+  recognition=new SpeechRecognition();recognition.lang='en-US';recognition.interimResults=false;recognition.maxAlternatives=1;
+  recognition.onstart=function(){setListening(true);toast('Jarvis is listening')};
+  recognition.onresult=function(event){var heard=event.results[0][0].transcript;handleCommand(heard)};
+  recognition.onerror=function(event){setListening(false);var msg=event.error==='not-allowed'?'Microphone permission is blocked. Allow it in Chrome site settings.':event.error==='no-speech'?'I did not hear anything. Please try again.':'Voice input error: '+event.error;say(msg)};
+  recognition.onend=function(){setListening(false)};
+  try{recognition.start()}catch(e){setListening(false);say('I could not start the microphone. Please try again.')}
+}
+$('#mic').onclick=listen;
+$('#tk').onclick=function(e){if(e.target.id!=='br'&&e.target.id!=='mic')listen()};
+$('#sendCommand').onclick=function(){var field=$('#typedCommand');handleCommand(field.value);field.value=''};
+$('#typedCommand').addEventListener('keydown',function(e){if(e.key==='Enter')$('#sendCommand').click()});
+$('#br').onclick=function(){say('Hello. This is your Jarvis command center. Voice recognition is ready for basic commands. Your AI connection is the next upgrade.');};
+function setT(t){document.documentElement.setAttribute('data-t',t);$('#thb').textContent=t==='green'?'Switch to blue':'Switch to green'}
+try{var sv=localStorage.getItem('jt');if(sv)setT(sv)}catch(e){}
+$('#thb').onclick=function(){var t=document.documentElement.getAttribute('data-t')==='green'?'blue':'green';setT(t);try{localStorage.setItem('jt',t)}catch(e){}};
+</script></body></html>
